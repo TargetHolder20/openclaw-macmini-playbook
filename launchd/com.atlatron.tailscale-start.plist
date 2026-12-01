@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.atlatron.tailscale-start</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>echo "$(date) start: waiting for network"; i=0; while [ $i -lt 180 ]; do /usr/bin/nc -z -G 3 controlplane.tailscale.com 443 >/dev/null 2>&amp;1 &amp;&amp; break; sleep 3; i=$((i+3)); done; echo "$(date) network wait ${i}s"; sleep 5; /usr/bin/open -g -a /Applications/Tailscale.app; echo "$(date) opened Tailscale (exit $?)"</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>LimitLoadToSessionType</key>
+  <string>Aqua</string>
+  <key>StandardOutPath</key>
+  <string>__HOME__/Library/Logs/tailscale-start.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Library/Logs/tailscale-start.log</string>
+</dict>
+</plist>
